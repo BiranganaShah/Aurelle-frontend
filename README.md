@@ -97,8 +97,8 @@ This repository is the website. It needs the **AURELLE Backend** API to be runni
 
 ```bash
 # 1. Clone the repository
-git clone <your-repository-url>
-cd <repository-folder>
+git clone https://github.com/BiranganaShah/Aurelle-frontend.git
+cd Aurelle-frontend
 
 # 2. Install the packages
 yarn install
