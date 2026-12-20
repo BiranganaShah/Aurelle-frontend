@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { useVerifyEmail } from "../../../hook/api/useAuth";
 
@@ -7,7 +7,13 @@ const VerifyEmailPage = () => {
     const verifyMutation = useVerifyEmail();
     const hasVerified = useRef(false);
 
-    const token = searchParams.get("token");
+    // Keep the token in memory, then take it out of the address bar so it is not left in the
+    // browser history, in a screenshot or in a link that someone copies from the address bar.
+    const [token] = useState(() => searchParams.get("token"));
+
+    useEffect(() => {
+        if (token) window.history.replaceState(null, "", window.location.pathname);
+    }, [token]);
 
     useEffect(() => {
         if (!token || hasVerified.current) return;
