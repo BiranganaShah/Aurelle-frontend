@@ -1,5 +1,5 @@
-
 import { useEffect, useRef, useState } from "react";
+import { Cookies } from "react-cookie";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
     Search,
@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import useAuthStore from "../../../store/authStore";
+import { TOKEN_NAMES } from "../../../constants/tokenName";
 import { useLogout } from "../../../hook/api/useAuth";
 import { useCart } from "../../../hook/api/useCart";
 import { useProducts } from "../../../hook/api/useProduct";
@@ -33,8 +34,18 @@ const iconBtn =
 const menuItem =
     "flex items-center gap-2.5 px-4 py-2 text-sm text-[#171515] transition-colors hover:bg-[#F5EFE8] hover:text-[#A8757B]";
 
+const cookies = new Cookies();
+
 const Navbar = () => {
-    const { user } = useAuthStore();
+    const { user, setUser } = useAuthStore();
+    
+    const hasToken = Boolean(cookies.get(TOKEN_NAMES.ACCESS_TOKEN));
+    const isLoggedIn = Boolean(user) && hasToken;
+
+
+    useEffect(() => {
+        if (user && !hasToken) setUser(null);
+    }, [user, hasToken, setUser]);
     const logout = useLogout();
     const navigate = useNavigate();
     const location = useLocation();
@@ -81,7 +92,7 @@ const Navbar = () => {
     ];
 
     // Cart number
-    const { data: cart } = useCart(Boolean(user));
+    const { data: cart } = useCart(isLoggedIn);
 
     const cartCount =
         cart?.items?.reduce(
@@ -441,7 +452,7 @@ const Navbar = () => {
                         </Link>
 
                         {/* Account */}
-                        {user ? (
+                        {user && hasToken ? (
                             <div
                                 ref={accountRef}
                                 className="relative"
@@ -641,4 +652,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

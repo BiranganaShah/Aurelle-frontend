@@ -2,6 +2,7 @@ import axios from "axios"
 import { environments } from "../config/environments"
 import { TOKEN_NAMES } from "../constants/tokenName"
 import {  Cookies } from 'react-cookie';
+import useAuthStore from "../store/authStore"
 
 
 const cookies = new Cookies()
@@ -48,6 +49,7 @@ if (refreshToken) cookies.set(TOKEN_NAMES.REFRESH_TOKEN, refreshToken)
         if (!refreshToken) {
             cookies.remove(TOKEN_NAMES.ACCESS_TOKEN)
             cookies.remove(TOKEN_NAMES.REFRESH_TOKEN)
+            useAuthStore.getState().setUser(null)
             window.location.href = '/login'
             return Promise.reject(err)
         }
@@ -69,6 +71,7 @@ if (refreshToken) cookies.set(TOKEN_NAMES.REFRESH_TOKEN, refreshToken)
         } catch {
             cookies.remove(TOKEN_NAMES.ACCESS_TOKEN)
             cookies.remove(TOKEN_NAMES.REFRESH_TOKEN)
+            useAuthStore.getState().setUser(null)
             window.location.href = '/login'
         }
     }
