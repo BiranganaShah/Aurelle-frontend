@@ -13,7 +13,7 @@ type AuthLayoutProps = {
 // Background image + top bar + card, shared by login, register, forgot and reset password pages
 const AuthLayout = ({ image, cardClassName = "", cardWidth = "max-w-[285px]", children }: AuthLayoutProps) => (
     <div
-        className="relative flex min-h-screen items-center justify-center bg-cover bg-top px-4 py-20 md:py-24 lg:bg-[length:100%_100%]"
+        className="relative flex min-h-screen items-center justify-center bg-cover bg-[position:20%_top] px-4 py-20 md:py-24 lg:bg-top lg:bg-[length:100%_100%]"
         style={{ backgroundImage: `url(${image})` }}
     >
         <header className="absolute inset-x-0 top-0 flex h-20 items-center justify-between gap-3 px-5 md:px-6">
